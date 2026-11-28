@@ -19,7 +19,7 @@ See [architecture](docs/architecture.md), [troubleshooting](docs/troubleshooting
 
 ## Requirements
 
-- Docker Engine and Docker Compose v2.
+- Docker Engine and Docker Compose v2 (bundled with Docker Desktop). `start.sh` also accepts an installed standalone `docker-compose` executable.
 - VS Code with the Dev Containers extension if you want Cline.
 - Burp Suite if you want Burp MCP.
 - Claude Code and Codex accounts if you want those cloud harnesses. Plan eligibility and available models depend on each provider.
@@ -42,13 +42,13 @@ See [architecture](docs/architecture.md), [troubleshooting](docs/troubleshooting
 
    ```bash
    ./start.sh
-   docker compose exec hunter-sandbox bash
+   ./compose.sh exec hunter-sandbox bash
    ```
 
 4. From another host terminal, install the optional CTF skills and set the Claude Code Burp MCP endpoint:
 
    ```bash
-   docker compose exec -T hunter-sandbox bash < setup.sh
+   ./compose.sh exec -T hunter-sandbox bash < setup.sh
    ```
 
 5. Sign in from the interactive container shell:
@@ -89,8 +89,8 @@ For Cline, open this folder in VS Code and select **Dev Containers: Reopen in Co
 For a local model, start Ollama and pull a model you have chosen:
 
 ```bash
-docker compose --profile local-model up -d ollama
-docker compose exec ollama ollama pull MODEL_NAME
+./compose.sh --profile local-model up -d ollama
+./compose.sh exec ollama ollama pull MODEL_NAME
 ```
 
 In Cline, choose the Ollama provider, use `http://ollama:11434`, and select the downloaded model. Verify from the sandbox with `curl http://ollama:11434/api/tags`. For offline use, finish pulls and sign-ins first, then disable external tools and check your network configuration.
@@ -110,6 +110,8 @@ The sandbox uses an internal Docker network and reaches HTTP/HTTPS destinations 
 ## Known environment issue
 
 On a managed network that inserts a custom TLS certificate, `npm install` during the image build can fail with `SELF_SIGNED_CERT_IN_CHAIN`. Supply that environment's trusted CA to Docker using an approved local method. Do not turn off TLS verification. See [troubleshooting](docs/troubleshooting.md).
+
+If `start.sh` reports `unknown shorthand flag: 'd' in -d`, check `docker compose version`. That error means Docker Compose is not installed or recognized. Install Compose v2 (the `docker-compose-plugin` package on supported Linux distributions) or use an existing standalone `docker-compose` executable; `start.sh` detects either command.
 
 ## License
 

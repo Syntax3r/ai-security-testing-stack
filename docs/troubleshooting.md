@@ -1,5 +1,9 @@
 # Troubleshooting
 
+## `unknown shorthand flag: 'd' in -d`
+
+Docker is not recognizing the `compose` subcommand. Check `docker compose version`. Install Docker Compose v2 (included with Docker Desktop, or the `docker-compose-plugin` package on supported Linux distributions). If you already have a standalone `docker-compose` executable, `start.sh` will use it automatically. Run `./compose.sh version` to confirm the command this project can use.
+
 ## Build reports `SELF_SIGNED_CERT_IN_CHAIN`
 
 A corporate or managed network may intercept TLS. Supply your organization's CA certificate to the Docker build using a trusted, environment-specific method. Do not disable npm TLS checks or commit the certificate/private credentials to this repository. Build again on a normally trusted network if that is simpler.

@@ -5,5 +5,5 @@ if find workspace \( -type l -o -name '.ssh' -o -name '.aws' -o -name '.env' -o 
   echo 'Refusing to mount workspace containing links or likely secret paths.' >&2
   exit 1
 fi
-docker compose up -d --build hunter-sandbox
-echo 'Enter with: docker compose exec hunter-sandbox bash'
+./compose.sh up -d --build hunter-sandbox
+echo 'Enter with: ./compose.sh exec hunter-sandbox bash'

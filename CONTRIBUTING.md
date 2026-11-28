@@ -6,7 +6,7 @@ Useful checks:
 
 ```bash
 docker compose config -q
-bash -n start.sh setup.sh cleanup.sh
+bash -n start.sh setup.sh cleanup.sh compose.sh
 python3 -m json.tool .devcontainer/devcontainer.json >/dev/null
 ```
 
