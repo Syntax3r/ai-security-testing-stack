@@ -1,0 +1,11 @@
+# Review and narrow this list for each task. Add only authorized targets.
+.anthropic.com
+.claude.ai
+.openai.com
+.chatgpt.com
+.github.com
+.githubusercontent.com
+.npmjs.org
+.npmjs.com
+.ollama.com
+.ollama.ai

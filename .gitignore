@@ -1,0 +1,6 @@
+workspace/*
+!workspace/.gitkeep
+.env
+*.env
+*.key
+*.pem
