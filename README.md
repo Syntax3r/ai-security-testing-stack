@@ -110,3 +110,7 @@ The sandbox uses an internal Docker network and reaches HTTP/HTTPS destinations 
 ## Known environment issue
 
 On a managed network that inserts a custom TLS certificate, `npm install` during the image build can fail with `SELF_SIGNED_CERT_IN_CHAIN`. Supply that environment's trusted CA to Docker using an approved local method. Do not turn off TLS verification. See [troubleshooting](docs/troubleshooting.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
