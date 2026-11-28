@@ -30,11 +30,11 @@ See [architecture](docs/architecture.md), [troubleshooting](docs/troubleshooting
 1. Clone this repository and enter its directory:
 
    ```bash
-   git clone https://github.com/OWNER/ai-security-testing-stack.git
+   git clone https://github.com/Syntax3r/ai-security-testing-stack.git
    cd ai-security-testing-stack
    ```
 
-   Replace `OWNER` with the repository owner. Review `proxy/allowed-domains.txt` and add only domains needed for your authorized task.
+   Review `proxy/allowed-domains.txt` and add only domains needed for your authorized task.
 
 2. Put task files under `workspace/`. Keep credentials, private keys, `.env`, `.ssh`, `.aws`, and client secrets out of this directory. The startup script blocks common secret filenames, but you must inspect the contents yourself.
 
