@@ -1,0 +1,17 @@
+name: Validate project
+on:
+  push:
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Compose and scripts
+        run: |
+          docker compose config -q
+          bash -n start.sh setup.sh cleanup.sh
+          python3 -m json.tool .devcontainer/devcontainer.json >/dev/null
+          git diff --check
+      - name: Build sandbox image
+        run: docker compose build hunter-sandbox
